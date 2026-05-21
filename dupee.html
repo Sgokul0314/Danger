@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horror Login</title>
+
+    <style>
+
+        /* ================= BODY ================= */
+
+        body{
+            margin:0;
+            padding:0;
+            overflow:hidden;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:black;
+            font-family:Arial,sans-serif;
+            position:relative;
+        }
+
+        /* ================= DARK RED BACKGROUND ================= */
+
+        body::before{
+            content:"";
+            position:absolute;
+            width:100%;
+            height:100%;
+
+            background:
+                radial-gradient(circle,
+                rgba(255,0,0,0.15),
+                rgba(0,0,0,1));
+
+            animation:bloodPulse 3s infinite;
+            z-index:-5;
+        }
+
+        @keyframes bloodPulse{
+
+            0%{
+                opacity:0.2;
+            }
+
+            50%{
+                opacity:0.7;
+            }
+
+            100%{
+                opacity:0.2;
+            }
+        }
+
+        /* ================= FOG EFFECT ================= */
+
+        .fog{
+            position:absolute;
+            width:300%;
+            height:300%;
+
+            background:url("https://i.imgur.com/8IuucQZ.png");
+
+            opacity:0.07;
+
+            animation:smokeMove 80s linear infinite;
+
+            z-index:-4;
+        }
+
+        @keyframes smokeMove{
+
+            0%{
+                transform:translateX(0);
+            }
+
+            100%{
+                transform:translateX(-50%);
+            }
+        }
+
+        /* ================= RED FLASH ================= */
+
+        .flash{
+            position:absolute;
+            width:100%;
+            height:100%;
+            background:red;
+            opacity:0;
+
+            animation:flash 6s infinite;
+
+            z-index:-3;
+        }
+
+        @keyframes flash{
+
+            0%{opacity:0;}
+            92%{opacity:0;}
+            93%{opacity:0.5;}
+            94%{opacity:0;}
+            95%{opacity:0.8;}
+            96%{opacity:0;}
+            100%{opacity:0;}
+        }
+
+        /* ================= FLOATING SHADOWS ================= */
+
+        .shadow{
+            position:absolute;
+            border-radius:50%;
+
+            background:rgba(255,0,0,0.08);
+
+            box-shadow:
+                0 0 30px red,
+                0 0 60px darkred;
+
+            animation:evilFloat 10s infinite ease-in-out;
+        }
+
+        .shadow:nth-child(3){
+            width:200px;
+            height:200px;
+            top:5%;
+            left:10%;
+        }
+
+        .shadow:nth-child(4){
+            width:300px;
+            height:300px;
+            bottom:0;
+            right:0;
+            animation-duration:14s;
+        }
+
+        .shadow:nth-child(5){
+            width:120px;
+            height:120px;
+            bottom:20%;
+            left:20%;
+            animation-duration:7s;
+        }
+
+        @keyframes evilFloat{
+
+            0%{
+                transform:translateY(0px);
+            }
+
+            50%{
+                transform:translateY(-60px);
+            }
+
+            100%{
+                transform:translateY(0px);
+            }
+        }
+
+        /* ================= BLOOD DRIPS ================= */
+
+        .blood{
+            position:absolute;
+            top:-100px;
+            width:8px;
+            height:120px;
+
+            background:red;
+
+            border-radius:50px;
+
+            animation:drip 6s infinite linear;
+
+            opacity:0.7;
+        }
+
+        .blood:nth-child(6){
+            left:15%;
+            animation-duration:4s;
+        }
+
+        .blood:nth-child(7){
+            left:45%;
+            animation-duration:6s;
+        }
+
+        .blood:nth-child(8){
+            left:75%;
+            animation-duration:5s;
+        }
+
+        @keyframes drip{
+
+            0%{
+                transform:translateY(-150px);
+                opacity:0;
+            }
+
+            20%{
+                opacity:1;
+            }
+
+            100%{
+                transform:translateY(120vh);
+                opacity:0;
+            }
+        }
+
+        /* ================= LOGIN BOX ================= */
+
+        .login-box{
+            position:relative;
+            width:400px;
+            padding:45px;
+            border-radius:20px;
+
+            background:rgba(0,0,0,0.85);
+
+            border:2px solid rgba(255,0,0,0.3);
+
+            box-shadow:
+                0 0 30px red,
+                0 0 60px darkred;
+
+            overflow:hidden;
+
+            animation:
+                popup 1s ease,
+                flicker 2s infinite;
+        }
+
+        @keyframes popup{
+
+            from{
+                opacity:0;
+                transform:scale(0.5) rotate(-15deg);
+            }
+
+            to{
+                opacity:1;
+                transform:scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes flicker{
+
+            0%{opacity:1;}
+            5%{opacity:0.8;}
+            10%{opacity:1;}
+            15%{opacity:0.5;}
+            20%{opacity:1;}
+            100%{opacity:1;}
+        }
+
+        /* ================= TITLE ================= */
+
+        #title{
+            text-align:center;
+            color:red;
+            font-size:40px;
+            letter-spacing:6px;
+            margin-bottom:35px;
+
+            text-shadow:
+                0 0 10px red,
+                0 0 20px darkred,
+                0 0 40px red;
+
+            animation:titleGlitch 1s infinite;
+        }
+
+        @keyframes titleGlitch{
+
+            0%{transform:translate(0);}
+            20%{transform:translate(-2px,2px);}
+            40%{transform:translate(2px,-2px);}
+            60%{transform:translate(-2px,0);}
+            80%{transform:translate(2px,2px);}
+            100%{transform:translate(0);}
+        }
+
+        /* ================= INPUTS ================= */
+
+        .input-box{
+            margin-bottom:25px;
+        }
+
+        .input-box input{
+            width:100%;
+            padding:15px;
+
+            border:none;
+            outline:none;
+
+            border-radius:10px;
+
+            background:rgba(255,255,255,0.08);
+
+            color:white;
+
+            font-size:16px;
+
+            border:1px solid rgba(255,0,0,0.3);
+
+            transition:0.3s;
+        }
+
+        .input-box input:focus{
+
+            transform:scale(1.03);
+
+            box-shadow:
+                0 0 20px red,
+                0 0 40px darkred;
+        }
+
+        /* ================= LOGIN BUTTON ================= */
+
+        .login-btn{
+            width:100%;
+            padding:15px;
+
+            border:none;
+            border-radius:10px;
+
+            background:linear-gradient(
+                90deg,
+                black,
+                darkred,
+                red
+            );
+
+            color:white;
+
+            font-size:18px;
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .login-btn:hover{
+
+            transform:scale(1.08);
+
+            box-shadow:
+                0 0 25px red,
+                0 0 50px darkred;
+        }
+
+        /* ================= MESSAGE ================= */
+
+        #message{
+            color:white;
+            text-align:center;
+            margin-top:20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HORROR EFFECTS -->
+    <div class="fog"></div>
+
+    <div class="flash"></div>
+
+    <div class="shadow"></div>
+    <div class="shadow"></div>
+    <div class="shadow"></div>
+
+    <div class="blood"></div>
+    <div class="blood"></div>
+    <div class="blood"></div>
+
+    <!-- LOGIN BOX -->
+    <div class="login-box">
+
+        <h1 id="title">DANGER</h1>
+
+        <div class="input-box">
+            <input type="text"
+                id="username"
+                placeholder="Username">
+        </div>
+
+        <div class="input-box">
+            <input type="password"
+                id="password"
+                placeholder="Password">
+        </div>
+
+        <!-- BACKGROUND MUSIC -->
+        <audio id="bgMusic" autoplay loop>
+            <source src="2.mp3" type="audio/mp3">
+        </audio>
+
+        <!-- BUTTON SOUND -->
+        <audio id="clickSound">
+            <source src="1.mp3" type="audio/mp3">
+        </audio>
+
+        <!-- LOGIN BUTTON -->
+        <button class="login-btn"
+            onclick="playClickSound(); login();">
+            LOGIN
+        </button>
+
+        <p id="message"></p>
+
+    </div>
+
+    <script>
+
+    /* ================= AUDIO ================= */
+
+    const bgMusic =
+        document.getElementById("bgMusic");
+
+    const clickSound =
+        document.getElementById("clickSound");
+
+    /* ================= AUTO PLAY BGM ================= */
+
+    window.addEventListener("load", () => {
+
+        bgMusic.volume = 0.2;
+
+        bgMusic.play()
+        .catch((error)=>{
+            console.log(error);
+        });
+    });
+
+    /* ENABLE SOUND AFTER USER CLICK */
+    function enableMusic(){
+
+        bgMusic.muted = false;
+
+        bgMusic.play();
+
+        document.removeEventListener(
+            "click",
+            enableMusic
+        );
+    }
+
+    document.addEventListener(
+        "click",
+        enableMusic
+    );
+
+    /* ================= PAUSE MUSIC WHEN USER LEAVES PAGE ================= */
+
+    document.addEventListener("visibilitychange", () => {
+
+        if(document.hidden){
+
+            /* PAUSE MUSIC */
+            bgMusic.pause();
+
+        }else{
+
+            /* RESUME MUSIC */
+            bgMusic.play()
+            .catch((error)=>{
+                console.log(error);
+            });
+        }
+    });
+
+    /* ================= BUTTON SOUND ================= */
+
+    function playClickSound(){
+
+        /* STOP BGM */
+        bgMusic.pause();
+
+        bgMusic.currentTime = 0;
+
+        /* PLAY BUTTON SOUND */
+        clickSound.currentTime = 0;
+
+        clickSound.volume = 0.8;
+
+        clickSound.play();
+    }
+
+    /* ================= LOGIN FUNCTION ================= */
+
+    function login(){
+
+        const username =
+            document.getElementById("username").value;
+
+        const password =
+            document.getElementById("password").value;
+
+        const message =
+            document.getElementById("message");
+
+        if(username === "" || password === ""){
+
+            message.innerHTML =
+                "⚠ ENTER ALL DETAILS";
+
+            message.style.color =
+                "#ff4d4d";
+
+            shakeEffect();
+
+        }else{
+
+            message.innerHTML =
+                "✓ ACCESS GRANTED";
+
+            message.style.color =
+                "#7dff7d";
+
+            successEffect();
+        }
+    }
+
+    /* ================= SHAKE EFFECT ================= */
+
+    function shakeEffect(){
+
+        const box =
+            document.querySelector(".login-box");
+
+        box.style.animation = "none";
+
+        box.offsetHeight;
+
+        box.style.animation =
+            "shake 0.4s";
+
+        setTimeout(()=>{
+
+            box.style.animation = "";
+
+        },400);
+    }
+
+    /* ================= SUCCESS EFFECT ================= */
+
+    function successEffect(){
+
+        const box =
+            document.querySelector(".login-box");
+
+        box.style.boxShadow =
+            "0 0 50px red, 0 0 100px darkred";
+    }
+
+    /* ================= SHAKE ANIMATION ================= */
+
+    const style =
+        document.createElement("style");
+
+    style.innerHTML = `
+    @keyframes shake{
+
+        0%{transform:translateX(0);}
+        25%{transform:translateX(-10px);}
+        50%{transform:translateX(10px);}
+        75%{transform:translateX(-10px);}
+        100%{transform:translateX(0);}
+    }
+    `;
+
+    document.head.appendChild(style);
+
+</script>
+
+</body>
+</html>
